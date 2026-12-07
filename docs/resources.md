@@ -21,6 +21,7 @@ Ace your behavioral interviews with these resources.
 | ------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | Jeff H. Sipe's YouTube channel        | A recruiter who spent 5 years a Google talks about recommended responses to behavioral questions. | [Link](https://www.youtube.com/c/JeffHSipe)                                   |
 | Top 30 behavioral interview questions | Behavioral questions from the Tech Interview Handbook to practice.                                | [Link](https://www.techinterviewhandbook.org/behavioral-interview-questions/) |
+| Software engineer behavioral questions | Eight questions engineers are asked (trade-offs, production incidents, technical disagreements), with what the interviewer listens for in each. Free to read, no account. | [Link](https://usekora.co/blog/roles/software-engineer-behavioral-interview-questions/) |
 
 ## Leetcode-style interviews
 
