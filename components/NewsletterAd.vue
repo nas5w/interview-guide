@@ -6,11 +6,9 @@ defineProps({
 
 <template>
   <section
-    class="newsletter-ad"
-    :class="{ 'newsletter-ad--featured': featured }"
+    :class="{ 'newsletter-ad': !featured }"
     aria-label="Well Defined newsletter"
   >
-    <p v-if="featured" class="newsletter-ad__name">Well Defined</p>
     <h2 class="newsletter-ad__title">
       {{ featured ? "Stay ahead of a changing industry" : "Well Defined" }}
     </h2>
@@ -23,10 +21,18 @@ defineProps({
       A free weekly newsletter on software engineering, how teams work, and
       staying relevant in the age of AI.
     </p>
+    <iframe
+      v-if="featured"
+      class="newsletter-ad__embed"
+      src="https://welldefined.substack.com/embed"
+      title="Subscribe to Well Defined"
+      height="320"
+      loading="lazy"
+    ></iframe>
     <a
+      v-else
       class="newsletter-ad__subscribe"
       href="https://welldefined.substack.com/"
-      :target="featured ? '_blank' : undefined"
     >
       Subscribe to Well Defined <span aria-hidden="true">↗</span>
     </a>
@@ -51,21 +57,6 @@ defineProps({
   color: #f5fffc;
 }
 
-.newsletter-ad--featured {
-  margin-top: 40px;
-  padding: clamp(22px, 5vw, 42px);
-}
-
-.newsletter-ad .newsletter-ad__name {
-  margin: 0 0 10px;
-  color: #91f2cf;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
 .newsletter-ad .newsletter-ad__title {
   max-width: 20ch;
   margin: 0;
@@ -78,23 +69,12 @@ defineProps({
   line-height: 1.15;
 }
 
-.newsletter-ad--featured .newsletter-ad__title {
-  font-size: clamp(28px, 5vw, 44px);
-  text-wrap: balance;
-}
-
 .newsletter-ad .newsletter-ad__description {
   max-width: 52ch;
   margin: 10px 0 16px;
   color: #d6ede6;
   font-size: 13px;
   line-height: 1.55;
-}
-
-.newsletter-ad--featured .newsletter-ad__description {
-  margin: 16px 0 22px;
-  font-size: 16px;
-  line-height: 1.6;
 }
 
 .newsletter-ad .newsletter-ad__subscribe {
@@ -113,9 +93,11 @@ defineProps({
   text-decoration: none;
 }
 
-.newsletter-ad--featured .newsletter-ad__subscribe {
-  padding-inline: 16px;
-  font-size: 14px;
+.newsletter-ad__embed {
+  display: block;
+  width: 100%;
+  border: 1px solid #eee;
+  background: white;
 }
 
 .newsletter-ad .newsletter-ad__subscribe:hover {
